@@ -80,6 +80,7 @@ class OsMediaControlsPluginImpl {
   bool can_raise_;
   bool has_track_list_;
   std::string identity_;
+  std::string desktop_entry_;  // .desktop file basename, per the MPRIS spec
   std::vector<std::string> supported_uri_schemes_;
   std::vector<std::string> supported_mime_types_;
 
