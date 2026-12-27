@@ -41,6 +41,7 @@ static const gchar introspection_xml[] =
   "    <property name='CanRaise' type='b' access='read'/>"
   "    <property name='HasTrackList' type='b' access='read'/>"
   "    <property name='Identity' type='s' access='read'/>"
+  "    <property name='DesktopEntry' type='s' access='read'/>"
   "    <property name='SupportedUriSchemes' type='as' access='read'/>"
   "    <property name='SupportedMimeTypes' type='as' access='read'/>"
   "  </interface>"
@@ -311,6 +312,9 @@ OsMediaControlsPluginImpl::OsMediaControlsPluginImpl(FlPluginRegistrar* registra
       can_raise_(false),
       has_track_list_(false),
       identity_(g_get_application_name() ? g_get_application_name() : "OS Media Controls"),
+      desktop_entry_(g_get_prgname() && g_get_prgname()[0] != '\0'
+                         ? g_get_prgname()
+                         : (g_get_application_name() ? g_get_application_name() : "")),
       supported_uri_schemes_({"file", "http", "https"}),
       supported_mime_types_({"audio/mpeg", "audio/flac", "audio/wav"}),
       skip_forward_interval_(0),
@@ -614,6 +618,8 @@ GVariant* OsMediaControlsPluginImpl::HandleGetProperty(
       return g_variant_new_boolean(self->has_track_list_);
     } else if (g_strcmp0(property_name, "Identity") == 0) {
       return self->SafeVariantNewString(self->identity_);
+    } else if (g_strcmp0(property_name, "DesktopEntry") == 0) {
+      return self->SafeVariantNewString(self->desktop_entry_);
     } else if (g_strcmp0(property_name, "SupportedUriSchemes") == 0) {
       GVariantBuilder builder;
       g_variant_builder_init(&builder, G_VARIANT_TYPE("as"));

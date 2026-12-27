@@ -1,3 +1,11 @@
+## Unreleased
+
+- Linux: expose the MPRIS `DesktopEntry` property (the app's `.desktop` file
+  basename, taken from the program name like the bus name already is). GNOME
+  Shell and KDE use it to resolve the application name and icon for media
+  notifications; without it they fall back to the raw `Identity` string and a
+  generic icon.
+
 ## 0.3.0
 
 - Added `OsMediaControls.setBackgroundMode(bool)`: on Android, playback now
